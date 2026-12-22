@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:fresh_fruits_assignment/constants/app_theme.dart';
+import 'package:fresh_fruits_assignment/screens/home_screen.dart';
 import 'package:fresh_fruits_assignment/screens/splash_screen.dart';
+import 'package:fresh_fruits_assignment/view_models/init_gitit.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp
+  ]).then((_){
+    setUpLocator();
+    runApp(const MyApp());
+  });
 }
 
 class MyApp extends StatelessWidget {
@@ -13,7 +22,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home:  SplashScreen(),
+      home:  HomeScreen(),
       theme: AppTheme.light_theme,
       debugShowCheckedModeBanner: false,
     );

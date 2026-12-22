@@ -5,5 +5,7 @@ class AppIcons {
   static IconData cancle_icon = Icons.cancel;
   static IconData key_on_icon = Icons.visibility;
   static IconData key_off_icon = Icons.visibility_off;
+  static IconData notification = Icons.notifications;
+  static IconData arrow_forward = Icons.arrow_forward;
 
 }

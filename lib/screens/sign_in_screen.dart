@@ -112,8 +112,11 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                         ElevatedButton(
                           onPressed: () {
-                            if(_email.text.isEmpty && _password.text.length >= 6){
+                            if(!_email.text.isEmpty && _password.text.length >= 6){
                               Navigator.push(context, MaterialPageRoute(builder: (context) => HomeScreen()));
+                            }else{
+                              print('error');
+                              print(_email.text.isEmpty);
                             }
                           },
                           child: Text(
