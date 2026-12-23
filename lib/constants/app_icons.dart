@@ -8,5 +8,6 @@ class AppIcons {
   static IconData notification = Icons.notifications;
   static IconData arrow_forward = Icons.arrow_forward;
   static IconData arrow_back = Icons.arrow_back;
+  static IconData tune = Icons.tune;
 
 }
