@@ -7,5 +7,6 @@ class AppIcons {
   static IconData key_off_icon = Icons.visibility_off;
   static IconData notification = Icons.notifications;
   static IconData arrow_forward = Icons.arrow_forward;
+  static IconData arrow_back = Icons.arrow_back;
 
 }
