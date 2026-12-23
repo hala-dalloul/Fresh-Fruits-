@@ -4,10 +4,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fresh_fruits_assignment/constants/entry_colors.dart';
 
+import '../screens/deals_screen.dart';
+
 class CategoryCard extends StatelessWidget {
-  CategoryCard({super.key, this.title});
+  CategoryCard({super.key, this.title, this.numScreen});
 
   String? title;
+  int? numScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -20,19 +23,20 @@ class CategoryCard extends StatelessWidget {
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => z()),
+            MaterialPageRoute(
+              builder: (context) => (DealsScreen(title: title)),
+            ),
           );
         },
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-          child: Text(
+        child: Center(
+          child: Padding(padding: EdgeInsets.all(10),child: Text(
             title != null ? title! : 'test',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: EntryColors.purple,
+              color: numScreen == 1 ? EntryColors.purple : EntryColors.orange,
             ),
-          ),
+          ),)
         ),
       ),
     );
