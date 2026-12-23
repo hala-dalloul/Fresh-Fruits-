@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fresh_fruits_assignment/constants/app_icons.dart';
 import 'package:fresh_fruits_assignment/models/category.dart';
 import 'package:fresh_fruits_assignment/repositories/category_repo.dart';
+import 'package:fresh_fruits_assignment/screens/category_screen.dart';
 import 'package:fresh_fruits_assignment/view_models/init_gitit.dart';
 import 'package:fresh_fruits_assignment/widget/category_card.dart';
 import 'package:fresh_fruits_assignment/widget/common_cards.dart';
@@ -24,6 +25,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    getCategories();
+  }
+
+  void getCategories() {
     _categories = getIt<CategoryRepo>().getCategoryName();
   }
 
@@ -75,7 +80,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   IconButton(
                     padding: EdgeInsets.only(right: 20),
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => CategoryScreen(),
+                        ),
+                      );
+                    },
                     icon: Icon(AppIcons.arrow_forward, size: 30),
                   ),
                 ],
@@ -88,7 +100,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   if (snapshot.hasError) {
-                    return Center(child: Text("Error: ${snapshot.error}"));
+                    return Center(
+                      child: Column(
+                        children: [
+                          Text("Error: ${snapshot.error}"),
+                           SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              setState(() {
+                                getCategories();
+                              });
+                            },
+                            icon: const Icon(Icons.refresh),
+                            label: const Text("try again"),
+                          ),
+                        ],
+                      ),
+                    );
                   }
 
                   if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -98,19 +126,37 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   final categories = snapshot.data!;
                   print(categories.length);
-                  return InkWell(focusColor: Colors.yellow,child:SizedBox(
-                    height: 75,
+                  return InkWell(
+                    focusColor: Colors.yellow,
+                    child: SizedBox(
+                      height: 75,
 
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder: (context, index) {
-                       return CategoryCard(title: categories[index]);
-                      },
-                      itemCount: categories.length,
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return CategoryCard(title: categories[index],numScreen: 1,);
+                        },
+                        itemCount: 10,
+                      ),
                     ),
-                  ));
+                  );
                 },
+              ),
+              SizedBox(height: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Trending Deals',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                  ),
+                  IconButton(
+                    padding: EdgeInsets.only(right: 20),
+                    onPressed: () {},
+                    icon: Icon(AppIcons.arrow_forward, size: 30),
+                  ),
+                ],
               ),
             ],
           ),
