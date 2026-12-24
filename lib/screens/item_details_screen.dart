@@ -16,6 +16,26 @@ class ItemDetailsScreen extends StatefulWidget {
 
 class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
   late Product p = widget.product!;
+  int _quantity = 0;
+
+  double get _unitPrice => p.price! * (1 - (p.discountPercentage! / 100));
+
+  void _showCartMessage() {
+    final double totalPrice = _unitPrice * _quantity;
+
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          _quantity > 0
+              ? '${p.title} (Qty: $_quantity) - Total: \$${totalPrice.toStringAsFixed(2)}'
+              : '${p.title} removed from cart',
+        ),
+        duration: const Duration(seconds: 1),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +44,10 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.share))],
+        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.share))],
       ),
       body: Padding(
-        padding: EdgeInsets.only(top: 40),
+        padding: const EdgeInsets.only(top: 40),
         child: Column(
           children: [
             Center(child: CachedNetworkImage(imageUrl: p.thumbnail!)),
@@ -38,7 +58,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   decoration: BoxDecoration(
                     color: AppTheme.background,
                     border: Border.all(color: AppTheme.primary_color, width: 4),
-                    borderRadius: BorderRadius.horizontal(
+                    borderRadius: const BorderRadius.horizontal(
                       left: Radius.circular(20),
                       right: Radius.circular(20),
                     ),
@@ -46,56 +66,147 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           p.category!,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
-                          textAlign: TextAlign.left,
                         ),
                         Text(
                           p.title!,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
                           ),
-                          textAlign: TextAlign.left,
                         ),
                         Row(
                           children: [
-                            Text("\$${(p.price! * p.discountPercentage!).toStringAsFixed(2)}",style: TextStyle(fontSize: 25,fontWeight: FontWeight.w500,color: EntryColors.orange),textAlign: TextAlign.left,),
-                            SizedBox(width: 30,),
                             Text(
-                              '${p.discountPercentage}',
+                              "\$${_unitPrice.toStringAsFixed(2)}",
                               style: TextStyle(
-                                  fontSize: 18,fontWeight: FontWeight.w500,color: Colors.grey
+                                fontSize: 25,
+                                fontWeight: FontWeight.w500,
+                                color: EntryColors.orange,
                               ),
                             ),
-                            SizedBox(width: 5,),
-                            Text("old price:\$${p.price}",style: TextStyle(fontSize: 18,fontWeight: FontWeight.w500,color: EntryColors.orange),textAlign: TextAlign.left,),
+                            const SizedBox(width: 30),
+                            Text(
+                              '${p.discountPercentage}%',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.grey,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              "old price:\$${p.price}",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: EntryColors.orange,
+                              ),
+                            ),
                           ],
                         ),
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         Row(
                           children: [
                             Icon(Icons.star, color: EntryColors.yellow),
-                            Text('${p.rating}',style: TextStyle(fontSize: 18,fontWeight: FontWeight.w500,color: Colors.grey),textAlign: TextAlign.left,),
+                            Text(
+                              '${p.rating}',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.grey,
+                              ),
+                            ),
                           ],
                         ),
-                        SizedBox(height: 20,),
-                        Text(p.description!, style: TextStyle(fontSize: 18,fontWeight: FontWeight.w400,)),
-                        SizedBox(height: 100,),
+                        const SizedBox(height: 20),
+                        Text(
+                          p.description!,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                        const SizedBox(height: 100),
                         Row(
                           children: [
                             Expanded(
-                              child: ElevatedButton(
-                                onPressed: () {},
-                                child: Text('Add to Cart'),
+                              child: _quantity == 0
+                                  ? ElevatedButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _quantity = 1;
+                                  });
+                                  _showCartMessage();
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppTheme.primary_color,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 14,
+                                  ),
+                                ),
+                                child: const Text(
+                                  'Add to Cart',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                                  : Container(
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primary_color,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          _quantity--;
+                                        });
+                                        _showCartMessage();
+                                      },
+                                      icon: const Icon(
+                                        Icons.remove,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      '$_quantity',
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          _quantity++;
+                                        });
+                                        _showCartMessage();
+                                      },
+                                      icon: const Icon(
+                                        Icons.add,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             IconButton(
                               onPressed: () {},
                               style: IconButton.styleFrom(
@@ -121,3 +232,4 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     );
   }
 }
+
