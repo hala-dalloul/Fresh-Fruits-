@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fresh_fruits_assignment/constants/entry_colors.dart';
 import 'package:fresh_fruits_assignment/models/product.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:fresh_fruits_assignment/screens/item_details_screen.dart';
 
 class ProductCard extends StatelessWidget {
   ProductCard({super.key, this.product});
@@ -17,7 +18,9 @@ class ProductCard extends StatelessWidget {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
-        onTap: () {},
+        onTap: () {
+          Navigator.push(context, MaterialPageRoute(builder: ((context)=> ItemDetailsScreen(product: product,))));
+        },
         child:  Stack(
           children: [
             Center(child: CachedNetworkImage(
